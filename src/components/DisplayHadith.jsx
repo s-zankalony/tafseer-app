@@ -235,8 +235,9 @@ const DisplayHadith = () => {
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1 xxs:gap-2 sm:gap-4 my-4 auto-rows-fr mx-auto">
                   {currentHadithData.map((item, index) => {
-                    const videoId = item.url && getId(item.url);
-                    const thumbnailUrl = item.url
+                    const note = item.mediaType === 'note' ? item.url : null;
+                    const videoId = !note && item.url ? getId(item.url) : null;
+                    const thumbnailUrl = !note && item.url
                       ? getThumbnailUrl(item.url)
                       : null;
 
@@ -266,6 +267,12 @@ const DisplayHadith = () => {
                               </svg>
                             </button>
                           </div>
+                        ) : note ? (
+                          <div className="flex min-h-24 items-center justify-center bg-gray-200 px-4 py-5">
+                            <p dir="rtl" className="text-center text-sm leading-relaxed text-gray-700">
+                              {note}
+                            </p>
+                          </div>
                         ) : (
                           <div className="relative pt-[56.25%] bg-gray-200">
                             <div className="absolute inset-0 flex items-center justify-center text-gray-500">
@@ -287,7 +294,7 @@ const DisplayHadith = () => {
                             </h4>
                           </div>
 
-                          {item.url && item.url !== 'TBA' ? (
+                          {note ? null : item.url && item.url !== 'TBA' ? (
                             item.url === 'الفيديو مفقود' ? (
                               <span className="mt-auto py-2 px-3 bg-gray-500 text-white rounded text-center text-sm w-full block font-bold cursor-not-allowed">
                                 التسجيل مفقود
